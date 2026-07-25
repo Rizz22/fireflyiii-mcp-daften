@@ -1,0 +1,78 @@
+{
+  "name": "fireflyiii-mcp-daften",
+  "version": "0.3.4",
+  "description": "MCP server for Firefly III personal finance manager",
+  "type": "module",
+  "bin": {
+    "fireflyiii-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    ".env.example"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "prepublishOnly": "npm run build",
+    "prepare": "simple-git-hooks",
+    "dev": "dotenv -e .env -- tsx src/index.ts",
+    "format": "biome format --write src/",
+    "lint": "biome check src/",
+    "check": "biome ci src/ && tsc --noEmit && vitest run",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "test:integration": "dotenv -e .env.test -- vitest run src/tests/integration.test.ts",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run check"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/daften/fireflyiii-mcp.git"
+  },
+  "keywords": [
+    "firefly-iii",
+    "mcp",
+    "finance",
+    "model-context-protocol",
+    "claude"
+  ],
+  "homepage": "https://github.com/daften/fireflyiii-mcp",
+  "author": "Dieter Blomme <dieterblomme@gmail.com>",
+  "bugs": {
+    "url": "https://github.com/daften/fireflyiii-mcp/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^4.4.3"
+  },
+  "overrides": {
+    "@hono/node-server": "^2.0.5",
+    "esbuild": "^0.28.1",
+    "hono": "^4.12.31"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.4",
+    "@types/node": "^26.0.0",
+    "@vitest/coverage-v8": "^4.1.8",
+    "dotenv-cli": "^11.0.0",
+    "simple-git-hooks": "^2.13.1",
+    "tsx": "^4.22.3",
+    "typescript": "^7.0.2",
+    "vitepress": "2.0.0-alpha.18",
+    "vitest": "^4.1.7"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
