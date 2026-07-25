@@ -39,3 +39,9 @@ coverage/
 
 # Internal planning docs — kept locally but not tracked
 docs/superpowers/
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
