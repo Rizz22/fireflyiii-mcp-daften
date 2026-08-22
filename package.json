@@ -52,7 +52,7 @@
     "url": "https://github.com/daften/fireflyiii-mcp/issues"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.30.0",
     "zod": "^4.4.3"
   },
   "overrides": {
@@ -61,12 +61,12 @@
     "hono": "^4.12.31"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.4",
-    "@types/node": "^26.0.0",
-    "@vitest/coverage-v8": "^4.1.8",
+    "@biomejs/biome": "2.5.9",
+    "@types/node": "^26.2.0",
+    "@vitest/coverage-v8": "^4.1.11",
     "dotenv-cli": "^11.0.0",
     "simple-git-hooks": "^2.13.1",
-    "tsx": "^4.22.3",
+    "tsx": "^4.23.12",
     "typescript": "^7.0.2",
     "vitepress": "2.0.0-alpha.18",
     "vitest": "^4.1.7"
